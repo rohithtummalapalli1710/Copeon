@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copeon.com</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <span class="logo">🏷️</span>
+      <div>
+        <h1>Copeon.com</h1>
+        <p id="store-label" class="store-label">Detecting store…</p>
+      </div>
+      <button id="refresh-btn" title="Refresh coupons">↻</button>
+    </header>
+
+    <div id="search-row">
+      <input id="search-input" type="text" placeholder="Override store / product…" />
+      <button id="search-btn">Go</button>
+    </div>
+
+    <!-- Page codes found by content script -->
+    <section id="page-codes-section" class="hidden">
+      <h2>Found on this page</h2>
+      <div id="page-codes-list"></div>
+    </section>
+
+    <!-- Backend results -->
+    <section id="results-section">
+      <h2>From coupon sites</h2>
+      <div id="status-msg" class="status"></div>
+      <div id="coupons-list"></div>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
