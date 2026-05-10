@@ -28,6 +28,7 @@ export interface SearchResponse {
   total: number;
 }
 
+// Empty in production (same origin). In dev, Vite proxies /api → localhost:8000
 const API_BASE = import.meta.env.VITE_API_URL ?? "";
 
 export async function searchCoupons(

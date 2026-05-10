@@ -1,6 +1,9 @@
 import logging
+from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from models import SearchRequest, SearchResponse
 from scrapers import scrape_all
 
@@ -10,7 +13,7 @@ app = FastAPI(title="Copeon.com API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # tighten to your domain in production
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -30,3 +33,13 @@ async def search_coupons(req: SearchRequest):
         return SearchResponse(coupons=coupons, query=req.query, total=len(coupons))
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# Serve the built React frontend — must be registered last
+_static = Path(__file__).parent / "static"
+if _static.exists():
+    app.mount("/assets", StaticFiles(directory=_static / "assets"), name="assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def serve_spa(full_path: str):
+        return FileResponse(_static / "index.html")
