@@ -49,7 +49,6 @@ class RetailMeNotScraper(BaseScraper):
                 continue
 
             code = self._find_code(tokens)
-            discount = self._short_discount(tokens, title)
             site_wide = self.is_site_wide(title)
 
             conf, breakdown = calculate_confidence(
@@ -58,7 +57,7 @@ class RetailMeNotScraper(BaseScraper):
             )
             coupons.append(Coupon(
                 code=code,
-                discount=discount or title,
+                discount=title,          # keep full descriptive title, not shortened
                 source=self.source_name,
                 source_url=url,
                 confidence=conf,

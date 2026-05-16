@@ -14,9 +14,9 @@ const segments = [
 ] as const;
 
 function scoreColor(score: number) {
-  if (score >= 70) return "text-emerald-400";
-  if (score >= 40) return "text-amber-400";
-  return "text-red-400";
+  if (score >= 70) return "text-emerald-600";
+  if (score >= 40) return "text-amber-600";
+  return "text-red-600";
 }
 
 function barColor(score: number) {
@@ -29,12 +29,12 @@ export default function ConfidenceMeter({ score, breakdown }: Props) {
   return (
     <div className="mt-3">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-xs text-gray-400 uppercase tracking-wider">Confidence</span>
+        <span className="text-xs text-gray-500 uppercase tracking-wider">Confidence</span>
         <span className={`text-sm font-bold ${scoreColor(score)}`}>{score}%</span>
       </div>
 
       {/* Main bar */}
-      <div className="h-2 bg-gray-700 rounded-full overflow-hidden mb-3">
+      <div className="h-2 bg-red-100 rounded-full overflow-hidden mb-3">
         <div
           className={`h-full rounded-full transition-all duration-700 ${barColor(score)}`}
           style={{ width: `${score}%` }}
@@ -49,9 +49,9 @@ export default function ConfidenceMeter({ score, breakdown }: Props) {
           return (
             <div key={key} className="flex items-center gap-2">
               <div className="w-28 text-xs text-gray-500 shrink-0">{label}</div>
-              <div className="flex-1 h-1 bg-gray-800 rounded-full overflow-hidden">
+              <div className="flex-1 h-1 bg-red-50 rounded-full overflow-hidden">
                 <div
-                  className={`h-full rounded-full ${val > 0 ? "bg-indigo-500" : "bg-gray-700"}`}
+                  className={`h-full rounded-full ${val > 0 ? "bg-red-500" : "bg-red-100"}`}
                   style={{ width: `${pct}%` }}
                 />
               </div>

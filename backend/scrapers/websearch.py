@@ -25,8 +25,9 @@ class WebSearchScraper(BaseScraper):
 
     async def scrape(self, query: str) -> List[Coupon]:
         clean = self.normalize_store(query)
+        from urllib.parse import quote_plus
         search_q = f"{query} coupon codes promo codes {clean}.com"
-        url = f"https://html.duckduckgo.com/html/?q={search_q.replace(' ', '+')}"
+        url = f"https://html.duckduckgo.com/html/?q={quote_plus(search_q)}"
 
         try:
             html = await self.get_page(url)

@@ -4,12 +4,215 @@
 
 @layer base {
   body {
-    @apply bg-gray-950 text-gray-100 antialiased;
+    @apply bg-orange-50 text-gray-900 antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  h1, h2, h3 {
+    font-family: 'Orbitron', sans-serif;
   }
 }
 
-@layer utilities {
-  .confidence-bar {
-    @apply h-1.5 rounded-full transition-all duration-500;
-  }
+/* ── Animations ─────────────────────────────────────── */
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(40px, -50px) scale(1.1); }
+  66%       { transform: translate(-30px, 30px) scale(0.9); }
 }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes scan {
+  0%   { top: -4px; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes arc-pulse {
+  0%, 100% { box-shadow: 0 0 8px 2px rgba(245,158,11,0.4); }
+  50%       { box-shadow: 0 0 20px 6px rgba(245,158,11,0.8), 0 0 40px 12px rgba(220,38,38,0.3); }
+}
+
+@keyframes shimmer-gold {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes border-run {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+.animate-blob       { animation: blob 9s ease-in-out infinite; }
+.animate-blob-delay { animation: blob 9s ease-in-out infinite 3s; }
+.animate-blob-slow  { animation: blob 13s ease-in-out infinite 6s; }
+.animate-float      { animation: float 4s ease-in-out infinite; }
+.animate-arc-pulse  { animation: arc-pulse 2.5s ease-in-out infinite; }
+
+/* ── Iron Man shimmer text ───────────────────────────── */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #dc2626 0%, #f59e0b 25%, #fef08a 50%, #f59e0b 75%, #dc2626 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer-gold 3s linear infinite;
+}
+
+/* ── Glassmorphism (light) ───────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(220, 38, 38, 0.15);
+}
+
+/* ── HUD scan line on cards ─────────────────────────── */
+.hud-card {
+  position: relative;
+  overflow: hidden;
+}
+.hud-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(245,158,11,0.6), transparent);
+  animation: scan 3s ease-in-out infinite;
+  pointer-events: none;
+  opacity: 0;
+}
+.hud-card:hover::after { opacity: 1; }
+
+/* ── Arc reactor glow ────────────────────────────────── */
+.arc-glow { animation: arc-pulse 2.5s ease-in-out infinite; }
+
+/* ── Iron Man border gradient ────────────────────────── */
+.im-border {
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+.im-border::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #dc2626, #f59e0b, #dc2626);
+  background-size: 300% 300%;
+  animation: border-run 4s linear infinite;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.im-border:hover::before { opacity: 1; }
+
+/* ── JARVIS HUD corner brackets ──────────────────────── */
+@keyframes hud-fade-in {
+  0%   { opacity: 0; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes rotate-ring {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes rotate-ring-rev {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+@keyframes hud-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+@keyframes sweep-h {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(600%); opacity: 0; }
+}
+
+.hud-brackets {
+  position: relative;
+}
+.hud-brackets::before,
+.hud-brackets::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #f59e0b;
+  border-style: solid;
+  opacity: 0.7;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.hud-brackets::before {
+  top: 0; left: 0;
+  border-width: 2px 0 0 2px;
+  border-radius: 2px 0 0 0;
+}
+.hud-brackets::after {
+  bottom: 0; right: 0;
+  border-width: 0 2px 2px 0;
+  border-radius: 0 0 2px 0;
+}
+.hud-brackets:hover::before,
+.hud-brackets:hover::after { opacity: 1; }
+
+/* ── Extra bracket corners (via child pseudo) ─────────── */
+.hud-brackets-full {
+  position: relative;
+}
+.hud-brackets-full::before,
+.hud-brackets-full::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #f59e0b;
+  border-style: solid;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.hud-brackets-full::before {
+  top: 0; right: 0;
+  border-width: 2px 2px 0 0;
+  border-radius: 0 2px 0 0;
+}
+.hud-brackets-full::after {
+  bottom: 0; left: 0;
+  border-width: 0 0 2px 2px;
+  border-radius: 0 0 0 2px;
+}
+
+/* ── JARVIS rotating ring ─────────────────────────────── */
+.jarvis-ring-cw  { animation: rotate-ring     8s linear infinite; }
+.jarvis-ring-ccw { animation: rotate-ring-rev 6s linear infinite; }
+
+/* ── JARVIS data blink ────────────────────────────────── */
+.hud-blink { animation: hud-blink 2s ease-in-out infinite; }
+
+/* ── JARVIS sweep scan ────────────────────────────────── */
+.jarvis-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.jarvis-sweep::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245,158,11,0.8), transparent);
+  animation: sweep-h 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── Orbitron headings ────────────────────────────────── */
+.font-jarvis { font-family: 'Orbitron', sans-serif; }
+.font-hud-mono { font-family: 'Share Tech Mono', monospace; }

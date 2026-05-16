@@ -51,12 +51,17 @@ class CouponFollowScraper(BaseScraper):
             logger.info("CouponFollow: no article elements for %s", store)
             return []
 
+        _NOISE_PREFIXES = ("added by ", "submitted by ", "verified by ", "shared by ")
+
         coupons: List[Coupon] = []
         for art in articles[:15]:
             tokens = [t.strip() for t in art.stripped_strings if t.strip()]
 
             title = self._best_title(tokens)
             if not title or len(title) < 8:
+                continue
+            # Skip user-attribution noise lines
+            if any(title.lower().startswith(p) for p in _NOISE_PREFIXES):
                 continue
 
             code = self._find_code(art, tokens, xor_key)
